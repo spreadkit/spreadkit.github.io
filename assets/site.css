@@ -3,7 +3,7 @@
 
 body { background: #090a0f; --color-fg-2: #b4b9c7; --color-fg-3: #969daf; }
 .mast, main, footer { width: min(1080px, 90%); margin: auto; overflow-wrap: anywhere; }
-.mast, .mast > a, .mast nav, footer, .library nav { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; }
+.mast, .mast > a, .mast nav, footer { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; }
 .mast, footer { justify-content: space-between; padding: 22px 0; font-size: 14px; color: #abb1c4; }
 .mast { border-bottom: 1px solid #242633; }
 .mast > a { gap: 8px; font-weight: 650; font-size: 21px; letter-spacing: -.04em; color: white; }
@@ -29,18 +29,39 @@ footer { border-top: 1px solid #242633; margin-top: 72px; padding-bottom: 44px; 
 .features summary { color: #83edc5; cursor: pointer; margin: 14px 0; }
 .features audio { width: 100%; margin: 6px 0 12px; }
 .features small { color: #abb1c4; }
-.library { margin-top: 64px; padding-top: 48px; border-top: 1px solid #292c39; }
-.library > h2 { font-size: clamp(32px, 4vw, 44px); }
-.library nav { gap: 10px; font-size: 14px; }
-.library nav a { border-radius: 24px; padding: 9px 16px; border: 1px solid #313342; background: #13151e; }
-.library small { margin-left: 6px; color: #abb3ff; font: 12px var(--font-mono); }
-.library section { padding-top: 56px; }
-.library h2 { font-size: clamp(22px, 3vw, 30px); letter-spacing: -.03em; font-weight: 550; margin-bottom: 18px; }
-.library ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 42px; }
-.library li { border-top: 1px solid #262835; }
-.library li a { display: block; padding: 15px 0; color: #c2c7d6; }
-.library a:hover, a:hover { color: #adb5ff; }
-.library nav a:hover { border-color: #8a99ff; }
+.library {
+  position: relative; margin-top: 64px; padding-top: 48px; border-top: 1px solid #292c39;
+  display: grid; grid-template-columns: minmax(230px, 25%) minmax(0, 1fr); gap: 6%; align-items: start;
+}
+.library nav { position: sticky; top: 32px; display: grid; gap: 5px; }
+.library h2 { font-size: clamp(22px, 2.3vw, 28px); line-height: 1.25; font-weight: 580; letter-spacing: -.035em; }
+.library nav h2 { margin-bottom: 18px; }
+.library nav a {
+  display: flex; align-items: center; gap: 12px; color: #b4b9c7; font-size: 15px; font-weight: 500;
+  padding: 13px 14px; line-height: 1.35; border-radius: 11px;
+}
+.library svg { width: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.library small { margin-left: auto; font: 12px var(--font-mono); opacity: .85; }
+.library nav a:hover { color: white; background: #171922; }
+.library:not(:has(.jump:target)) a[href="#guides"],
+.library:has(#guides:target) a[href="#guides"],
+.library:has(#tools:target) a[href="#tools"],
+.library:has(#use-cases:target) a[href="#use-cases"],
+.library:has(#compare:target) a[href="#compare"],
+.library:has(#languages:target) a[href="#languages"] { background: #112923; color: #72eec5; }
+/* Keep the navigation in view when its labels wrap onto multiple lines. */
+.jump { position: absolute; top: 0; left: 0; }
+.catalog:has(.jump:target) .jump:not(:target) + section,
+.catalog:not(:has(.jump:target)) .jump:not(:first-child) + section { display: none; }
+.catalog h2 { padding-bottom: 22px; border-bottom: 1px solid #323541; }
+.catalog h2 span { font-size: .7em; color: #8e97ae; vertical-align: middle; }
+.catalog li { border-bottom: 1px solid #242732; }
+.catalog li a { display: block; position: relative; padding: 24px 52px 24px 0; }
+.catalog h3 { font-size: 20px; font-weight: 550; letter-spacing: -.02em; line-height: 1.38; text-wrap: pretty; }
+.catalog p { margin-top: 7px; color: #aeb4c4; font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+.catalog li a::after { content: "→"; position: absolute; right: 5px; top: 23px; font-size: 20px; color: #9299ae; }
+a:hover { color: #adb5ff; }
+.catalog li a:is(:hover, :focus-visible), .catalog li a:is(:hover, :focus-visible)::after { color: #72eec5; }
 .open-app { display: block; width: fit-content; margin-top: 20px; padding: 10px 17px; font-weight: 550; font-size: 15px; background: #222749; color: #c7cdff; border-radius: 10px; }
 .tracks { color: #b4b9c7; margin-top: 18px; font-size: 14px; }
 .tracks audio { width: 100%; margin: 12px 0 18px; }
@@ -55,8 +76,17 @@ audio { color-scheme: dark; }
 @media (max-width: 720px) {
   .mast nav { width: 100%; justify-content: space-between; gap: 12px 5px; font-size: 12px; }
   .intro p { font-size: 16px; }
-  .library nav a { padding: 7px 11px; font-size: 13px; }
-  .library ul { grid-template-columns: minmax(0, 1fr); }
+  .library { display: block; margin-top: 40px; padding-top: 0; }
+  .library nav { top: 0; display: flex; flex-wrap: wrap; padding: 14px 0; background: #090a0f; z-index: 1; }
+  .library nav h2 { width: 100%; margin-bottom: 7px; font-size: 19px; }
+  .library nav a { padding: 8px 10px; gap: 6px; font-size: 13px; background: #151720; border-radius: 8px; }
+  .library nav svg { display: none; }
+  .library nav small { font-size: 11px; }
+  .catalog section { padding-top: 16px; }
+  .catalog h2 { padding-bottom: 15px; }
+  .catalog li a { padding: 18px 0; }
+  .catalog li a::after { top: 16px; right: 0; font-size: 18px; }
+  .catalog h3 { font-size: 18px; padding-right: 26px; }
 }
 @media (max-width: 370px) {
   .mast nav { display: grid; grid-template-columns: repeat(4, auto); }
